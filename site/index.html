@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-type="editorial" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Dhuwã (धुवाँ): a design study of three Nepali cigarettes</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="An independent, non-commercial design study of three cigarettes made in Nepal: Surya, Shikhar ICE and Pilot. Read from the bottom up. Includes health facts and quit help.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0908">
+<meta property="og:title" data-i18n-attr="content:meta.title" content="Dhuwã (धुवाँ): a design study of three Nepali cigarettes">
+<meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="An independent design study with health facts and quit help. Not advertising. 18+ only.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0908'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23ff5a1f'/%3E%3Cpath d='M16 3c-3 4 3 6 0 10' stroke='%23ebe2cf' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+/* motion: rooms, the smoke world and the mechanisms only run when motion is allowed */
+if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className += ' motion';
+/* language (en | ne): set before first paint so the right fonts load; js/lang.js swaps the text */
+(function () { try { var m = /[?&]lang=(en|ne)(?:&|$)/.exec(location.search); var l = m ? m[1] : localStorage.getItem('dhuwa-lang'); if (l === 'ne') document.documentElement.lang = 'ne'; } catch (e) {} })();</script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/lang.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/world.js" defer></script>
+<script src="js/rooms.js" defer></script>
+<script src="js/cursor.js" defer></script>
+<script src="js/type.js" defer></script>
+<script src="js/loop.js" defer></script>
+</head>
+<body>
+<!--
+  Dhuwã, round 2: one continuous shot. A scroll-UP page: DOM order is reading order
+  (landing first); main uses flex-direction: column-reverse, so the landing sits at the
+  bottom and the visitor scrolls up. One fixed smoke canvas (#world) lives under every
+  section and re-forms per room: skull, three columns, sun, ridge, contrail, three plumes,
+  lungs. Each chapter is a pinned "room" whose beats change in place as you scroll up.
+  Without motion (reduced motion or no JS) every room is a plain static stack.
+  Language: every string has a data-i18n key; js/i18n.js holds en and ne.
+-->
+<a class="skip" href="#intro" data-i18n="skip">Skip to the study</a>
+
+<div class="warnbar" role="note" aria-label="Health warning" data-i18n-attr="aria-label:warn.aria">
+  <p><strong data-i18n="warn.label">Warning:</strong> <span data-i18n="warn.kills">smoking kills.</span><span class="wb-long" data-i18n="warn.long"> Tobacco causes more than 7&nbsp;million deaths a year (WHO).</span>
+  <span class="dev" lang="ne">धूमपान स्वास्थ्यका लागि हानिकारक छ।</span>
+  <span class="warnbar-help" data-i18n="warn.help">Quit help: <a href="#help" data-i18n="warn.helpNums">Nepal 1132 (verify locally) · India 1800-11-2356</a></span>
+  <span class="wb-short"><a href="#help" data-i18n="warn.short">Quit help</a></span></p>
+</div>
+
+<header class="nav" id="site-nav">
+  <a class="nav-mark" href="#landing" data-cursor-label="To the ember" data-i18n-attr="data-cursor-label:cursor.toEmber" data-magnetic><span class="dev nav-mark-dev" lang="ne">धुवाँ</span> <span class="nav-mark-latin">Dhuwã</span></a>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language · भाषा">
+      <button type="button" class="lang-btn" data-lang-set="en" lang="en" aria-pressed="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+      <button type="button" class="lang-btn lang-btn-ne" data-lang-set="ne" lang="ne" aria-pressed="false">नेपाली</button>
+    </div>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="index" data-cursor-label="Open the index" data-i18n-attr="data-cursor-label:cursor.openIndex" data-magnetic>
+      <span class="nav-btn-lines" aria-hidden="true"><i></i><i></i></span><span class="nav-btn-text roll" data-i18n="nav.index">Index</span>
+    </button>
+  </div>
+</header>
+
+<nav class="index" id="index" aria-label="Chapters" data-i18n-attr="aria-label:ix.aria" hidden>
+  <div class="index-inner">
+    <p class="eyebrow index-eyebrow" data-i18n="ix.eyebrow">The page reads upward. Chapter 01 is at the bottom.</p>
+    <ol class="index-list">
+      <li><a href="#landing" data-preview="none"><span class="ix-n" data-i18n-num>01</span><span class="ix-t roll" data-i18n="ix.ember">The ember</span><span class="ix-d" lang="ne">आगो</span></a></li>
+      <li><a href="#intro" data-preview="none"><span class="ix-n" data-i18n-num>02</span><span class="ix-t roll" data-i18n="ix.maker">The maker</span><span class="ix-d" lang="ne">परिचय</span></a></li>
+      <li><a href="#surya" data-preview="surya"><span class="ix-n" data-i18n-num>03</span><span class="ix-t" data-i18n="ix.surya"><span class="rm">I.</span> Surya</span><span class="ix-d" lang="ne">सूर्य</span></a></li>
+      <li><a href="#shikhar" data-preview="shikhar"><span class="ix-n" data-i18n-num>04</span><span class="ix-t" data-i18n="ix.shikhar"><span class="rm">II.</span> Shikhar <span class="rm" data-i18n="brand.ice">ICE</span></span><span class="ix-d" lang="ne">शिखर</span></a></li>
+      <li><a href="#pilot" data-preview="pilot"><span class="ix-n" data-i18n-num>05</span><span class="ix-t" data-i18n="ix.pilot"><span class="rm">III.</span> Pilot</span><span class="ix-d" lang="ne">पाइलट</span></a></li>
+      <li><a href="#compare" data-preview="none"><span class="ix-n" data-i18n-num>06</span><span class="ix-t roll" data-i18n="ix.compare">Side by side</span><span class="ix-d" lang="ne">तुलना</span></a></li>
+      <li><a href="#health" data-preview="none"><span class="ix-n" data-i18n-num>07</span><span class="ix-t roll" data-i18n="ix.health">Health and quitting</span><span class="ix-d" lang="ne">स्वास्थ्य</span></a></li>
+      <li><a href="#colophon" data-preview="none"><span class="ix-n" data-i18n-num>08</span><span class="ix-t roll" data-i18n="ix.colophon">Sources and disclaimer</span><span class="ix-d" lang="ne">स्रोत</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- the gate: the first frame of the film, not a modal card -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" aria-describedby="gate-d" hidden>
+  <div class="gate-frame">
+    <div class="gate-top">
+      <p class="eyebrow" data-i18n="gate.eyebrow">Before you enter · <span lang="ne" class="dev">प्रवेश अघि</span></p>
+      <div class="lang lang-gate" role="group" aria-label="Language · भाषा">
+        <button type="button" class="lang-btn" data-lang-set="en" lang="en" aria-pressed="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+        <button type="button" class="lang-btn lang-btn-ne" data-lang-set="ne" lang="ne" aria-pressed="false">नेपाली</button>
+      </div>
+    </div>
+    <p class="gate-big" aria-hidden="true" data-i18n="gate.big">18+</p>
+    <h2 id="gate-h" class="gate-h" data-i18n="gate.title">This study is for adults 18 and over</h2>
+    <div id="gate-d" class="gate-d">
+      <p data-i18n="gate.intro">Dhuwã is an independent design study of three cigarettes sold in Nepal. It is not advertising: nothing here is sold, priced or promoted.</p>
+      <p class="gate-warn"><strong data-i18n="gate.warnLabel">Health warning.</strong> <span data-i18n="gate.warnText">Smoking kills. It causes cancer, heart disease and stroke, and harms the people around you.</span>
+        <span class="dev" lang="ne">धूमपान स्वास्थ्यका लागि हानिकारक छ।</span></p>
+    </div>
+    <div class="gate-actions">
+      <button type="button" class="choice choice-yes" id="gate-yes" data-magnetic><span class="choice-mark" aria-hidden="true">❧</span><span class="roll" data-i18n="gate.yes">I am 18 or older, enter</span></button>
+      <button type="button" class="choice" id="gate-no"><span class="choice-mark" aria-hidden="true">✕</span><span class="roll" data-i18n="gate.no">I am under 18</span></button>
+    </div>
+    <div class="gate-under" id="gate-under" hidden tabindex="-1">
+      <p data-i18n="gate.underText">This study is closed to you for now. If you want the facts about tobacco and health, the World Health Organization keeps them here:</p>
+      <p><a class="link" href="https://www.who.int/news-room/fact-sheets/detail/tobacco" rel="noopener" data-i18n="gate.underLink">WHO tobacco fact sheet</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <p class="loader-word"><span class="dev" lang="ne">धुवाँ</span></p>
+    <div class="loader-stick"><span class="loader-ash"></span><span class="loader-paper"></span><span class="loader-tip"></span></div>
+    <p class="loader-count"><span id="loader-n">000</span><span class="loader-pct">%</span></p>
+  </div>
+</div>
+
+<noscript>
+  <p class="noscript">This study is for adults 18 and over. It is designed to be read from the bottom of the page upward: scroll to the bottom to begin. Smoking kills.
+    <span lang="ne">यो अध्ययन १८ वर्ष वा सोभन्दा माथिका वयस्कका लागि मात्र हो। यो पृष्ठ तलबाट माथितिर पढिन्छ: सुरु गर्न सबैभन्दा तल जानुहोस्। धूमपानले ज्यान लिन्छ।</span></p>
+</noscript>
+
+<!-- one smoke world under the whole page (motion only) -->
+<canvas class="world" id="world" aria-hidden="true"></canvas>
+
+<!-- burn ruler: the page as a cigarette, the ember where you are (pointer-fine; aria-hidden, native scrolling stays) -->
+<!-- P3: past the top, the smoke returns to the ember (motion only; aria-hidden: "Back to the ember" is the keyboard way) -->
+<div class="loop-cue" id="loop-cue" aria-hidden="true">
+  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 21V3M5 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  <span class="loop-cue-t" data-i18n="loop.cue">Keep scrolling up to return to the ember</span>
+  <span class="loop-bar"><i></i></span>
+</div>
+<div class="loop-veil" id="loop-veil" aria-hidden="true"><p data-i18n="loop.veil">The smoke returns to the ember.</p></div>
+
+<div class="ruler" id="ruler" aria-hidden="true">
+  <div class="ruler-filter"></div>
+  <div class="ruler-paper"></div>
+  <div class="ruler-ash"></div>
+  <div class="ruler-ticks"></div>
+  <div class="ruler-ember"></div>
+</div>
+
+<main id="main">
+
+  <!-- 01 · LANDING (first in the DOM, last on screen: the page opens here, at the bottom) -->
+  <section class="landing zone" id="landing" data-form="skull" aria-labelledby="landing-h">
+    <div class="stage landing-stage">
+      <div class="scene" role="img" aria-label="A cigarette is lit with a match. Its smoke rises and, as you scroll up, gathers into the shape of a human skull before drifting away." data-i18n-attr="aria-label:landing.sceneAria">
+        <svg class="skull-static" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="skull-holes">
+              <rect width="200" height="240" fill="#fff"/>
+              <path fill="#000" d="M46 104C46 86 62 80 78 84C90 88 92 104 88 116C84 128 66 132 56 126C48 120 46 112 46 104Z"/>
+              <path fill="#000" d="M154 104C154 86 138 80 122 84C110 88 108 104 112 116C116 128 134 132 144 126C152 120 154 112 154 104Z"/>
+              <path fill="#000" d="M100 132L90 156C94 160 98 158 100 154C102 158 106 160 110 156Z"/>
+              <path stroke="#000" stroke-width="2.4" d="M72 170V212M84 170V214M96 170V215M108 170V215M120 170V214M132 170V212M56 190H144"/>
+            </mask>
+          </defs>
+          <g filter="url(#smoky)" mask="url(#skull-holes)" fill="#cfc6b6" opacity=".32">
+            <path d="M100 8C52 8 18 44 18 96C18 124 28 144 42 156L46 176C47 184 54 188 62 188H138C146 188 153 184 154 176L158 156C172 144 182 124 182 96C182 44 148 8 100 8Z"/>
+            <path d="M58 192H142C144 210 136 228 118 232H82C64 228 56 210 58 192Z"/>
+          </g>
+        </svg>
+        <div class="ember-light" aria-hidden="true"></div>
+        <div class="cig-wrap">
+          <svg class="cig" viewBox="0 0 640 60" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cfc7b8"/><stop offset=".28" stop-color="#f6f1e7"/><stop offset=".7" stop-color="#e2d9c9"/><stop offset="1" stop-color="#9d9484"/>
+              </linearGradient>
+              <linearGradient id="g-cork" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9a6533"/><stop offset=".3" stop-color="#d79a5a"/><stop offset=".72" stop-color="#c0803f"/><stop offset="1" stop-color="#6d4420"/>
+              </linearGradient>
+              <pattern id="p-speck" width="9" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r=".9" fill="#6d3f19" opacity=".55"/><circle cx="6.5" cy="5" r=".7" fill="#f3c48c" opacity=".5"/>
+              </pattern>
+              <linearGradient id="g-ash" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a4541"/><stop offset=".35" stop-color="#8c857d"/><stop offset="1" stop-color="#3a3532"/>
+              </linearGradient>
+              <radialGradient id="g-ember" cx=".6" cy=".5" r=".7">
+                <stop offset="0" stop-color="#ffe2a8"/><stop offset=".3" stop-color="#ffa03c"/><stop offset=".7" stop-color="#ff5a1f"/><stop offset="1" stop-color="#6e1408"/>
+              </radialGradient>
+              <radialGradient id="g-glow"><stop offset="0" stop-color="#ff7a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="300" cy="52" rx="300" ry="4" fill="#000" opacity=".55"/>
+            <rect x="10" y="14" width="160" height="32" rx="3" fill="url(#g-cork)"/>
+            <rect x="10" y="14" width="160" height="32" rx="3" fill="url(#p-speck)"/>
+            <rect x="166" y="14" width="3" height="32" fill="#a39373" opacity=".7"/>
+            <rect x="169" y="14" width="414" height="32" fill="url(#g-paper)"/>
+            <rect class="cig-end" x="578" y="14" width="9" height="32" rx="2" fill="#5a3a22"/>
+            <rect class="cig-ash" x="566" y="14" width="18" height="32" fill="url(#g-ash)"/>
+            <g class="cig-ember">
+              <circle cx="592" cy="30" r="30" fill="url(#g-glow)"/>
+              <rect x="580" y="14" width="13" height="32" rx="5" fill="url(#g-ember)"/>
+            </g>
+          </svg>
+          <svg class="match" viewBox="0 0 220 120" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="g-flame" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fff4d0"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".75" stop-color="#ff5a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+              <radialGradient id="g-flare"><stop offset="0" stop-color="#fff1c4"/><stop offset=".4" stop-color="#ffa03c" stop-opacity=".7"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="match-flare" cx="30" cy="70" r="40" fill="url(#g-flare)"/>
+            <rect x="34" y="67" width="180" height="6" rx="2" fill="#d6b98c"/>
+            <ellipse cx="30" cy="70" rx="10" ry="8" fill="#6f1710"/>
+            <path class="match-flame" d="M30 78C16 72 19 52 29 34C33 48 46 58 40 74C37 78 34 79 30 78Z" fill="url(#g-flame)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stage-copy">
+        <p class="eyebrow" data-i18n="landing.eyebrow">An independent design study · Nepal · 2026</p>
+        <h1 id="landing-h" class="landing-h">
+          <span class="dev h1-dev" lang="ne">धुवाँ</span>
+          <span class="h1-main" data-i18n="landing.h1">Smoke</span>
+          <span class="h1-sub" data-i18n="landing.sub">A design study of three Nepali cigarettes</span>
+        </h1>
+        <p class="landing-lede" data-i18n="landing.lede">Surya, Shikhar ICE and Pilot: three brands from one maker, which sells about 70% of the cigarettes bought in Nepal. This page reads from the bottom up.</p>
+        <p class="rot-line" data-i18n="rot.landing">Every cigarette ends the same way: <span class="rot" data-words="rot.landingW">ash</span>.</p>
+      </div>
+
+      <p class="memento" data-i18n="landing.memento"><span lang="la" class="memento-la">Memento mori.</span> Tobacco kills more than 7&nbsp;million people a year, including over 1.6&nbsp;million non-smokers exposed to second-hand smoke (WHO).</p>
+
+      <div class="stage-ui">
+        <button class="cue" type="button" data-cursor-label="Follow the smoke" data-i18n-attr="data-cursor-label:cursor.follow" data-magnetic>
+          <svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M12 38V4M3 13l9-9 9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="cue-text" data-i18n="landing.cue">Scroll up</span>
+          <span class="cue-keys" data-i18n="landing.keys">or press Page&nbsp;Up</span>
+        </button>
+        <button class="pause" type="button" aria-pressed="false" data-cursor-label="Pause the smoke" data-i18n="landing.pause" data-i18n-attr="data-cursor-label:cursor.pause">Pause smoke</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · INTRO · room of 4 beats; the smoke parts into three columns -->
+  <section class="room zone intro" id="intro" data-form="columns" data-beats="4" aria-labelledby="intro-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 300 200" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="#cfc6b6" opacity=".35"><rect x="52" y="20" width="16" height="170" rx="8"/><rect x="142" y="10" width="16" height="180" rx="8"/><rect x="232" y="24" width="16" height="166" rx="8"/></g></svg>
+
+      <div class="beat b-title" data-b="0">
+        <p class="eyebrow" data-i18n="intro.eyebrow">02 · The maker · <span class="dev" lang="ne">परिचय</span></p>
+        <h2 id="intro-h" class="split-title"><span class="st-a" data-i18n="intro.h2a">Three brands,</span> <span class="st-b" data-i18n="intro.h2b">one maker</span></h2>
+        <p class="beat-lede" data-i18n="intro.b0">Surya, Shikhar ICE and Pilot sit side by side on a shop counter as if they were rivals. All three come from one company: Surya Nepal Pvt. Ltd.</p>
+      </div>
+
+      <div class="beat b-owners" data-b="1">
+        <dl class="tally">
+          <div><dt data-i18n="facts.since">Operating since</dt><dd class="odo" data-i18n-num>1986</dd></div>
+          <div><dt data-i18n="facts.itc">Owned by ITC Ltd</dt><dd class="odo" data-i18n-num>59%</dd></div>
+          <div><dt data-i18n="facts.share">Share of Nepal's cigarette market</dt><dd class="odo" data-i18n-num>~70%</dd></div>
+        </dl>
+        <p class="beat-text" data-i18n="intro.b1">A joint venture, operating in Nepal since 1986. ITC Ltd of India owns 59% of it; Nepali investors and British American Tobacco hold the rest.<sup><a class="fn" href="#src-1" aria-label="Source 1">1</a></sup><sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup> It sells about 70% of the cigarettes bought in Nepal.<sup><a class="fn" href="#src-4" aria-label="Source 4">4</a></sup></p>
+      </div>
+
+      <div class="beat b-ban" data-b="2">
+        <p class="ban-h" data-i18n="intro.b2h">Nepal bans tobacco advertising in every medium, the internet included.<sup><a class="fn" href="#src-6" aria-label="Source 6">6</a></sup></p>
+        <p class="beat-text" data-i18n="intro.b2">So this page shows no prices, no shop links and no logos. The company's own brand page lists eight names; this study reads three of them as objects of design, and marks every claim it could not check.<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup></p>
+      </div>
+
+      <div class="beat b-law" data-b="3">
+        <div class="law" id="law">
+          <div class="law-art">
+            <svg class="law-pack" viewBox="0 0 240 360" role="img" aria-labelledby="law-pack-t">
+              <title id="law-pack-t" data-i18n="law.packTitle">Abstract pack drawing: the share of each face the law gives to the pictorial warning.</title>
+              <ellipse cx="118" cy="318" rx="100" ry="7" fill="#000" opacity=".3"/>
+              <polygon points="180,40 214,22 214,292 180,310" fill="#1c1712"/>
+              <polygon points="20,40 54,22 214,22 180,40" fill="#5b5145"/>
+              <rect class="law-face" x="20" y="40" width="160" height="270" fill="#8e8270"/>
+              <rect class="law-band-a" x="20" y="40" width="70" height="270" fill="#b8ab93"/>
+              <rect class="law-warn" x="20" y="67" width="160" height="243" fill="url(#hatch)"/>
+              <rect class="law-warn-img" x="32" y="80" width="136" height="150" fill="#3d3226" opacity=".9"/>
+              <text class="law-pct-svg" x="100" y="290" text-anchor="middle"></text>
+              <rect class="law-under" x="20" y="316" width="194" height="22" fill="#4a412a" opacity="0"/>
+            </svg>
+            <p class="law-under-label" data-i18n="law.under">Name on the underside only</p>
+          </div>
+          <div class="law-panel">
+            <h3 class="law-h" data-i18n="law.h">How much of the pack the law takes</h3>
+            <p class="law-big"><span class="law-pct odo-static" data-i18n-num>90%</span> <span class="law-face-label" data-i18n="law.face">of each face is warning</span></p>
+            <p class="law-status" data-i18n="law.st4">The rule in force</p>
+            <div class="law-control">
+              <label class="law-label" for="law-range" data-i18n="law.label">Law, by year</label>
+              <input class="law-range" id="law-range" type="range" min="0" max="4" step="1" value="4" aria-valuetext="Now: 90% of each face, the rule in force" data-i18n-attr="aria-valuetext:law.vt4">
+              <ol class="law-ticks" aria-hidden="true">
+                <li data-i18n="law.y0">2011</li><li data-i18n="law.y1">2015</li><li data-i18n="law.y2">2022</li><li data-i18n="law.y3">2025</li><li data-i18n="law.y4">Now</li>
+              </ol>
+              <p class="law-hint" data-i18n="law.hint">Drag, or use the arrow keys.</p>
+            </div>
+            <ol class="law-notes" aria-live="polite">
+              <li data-step="0"><span class="tl-date" data-i18n-num>2011</span> <span data-i18n="tl.p1">The Tobacco Product (Control and Regulation) Act requires pictorial warnings on 75% of the front and back. They are enforced from April 2014, after the company's court challenge is dismissed.<sup><a class="fn" href="#src-4" aria-label="Source 4">4</a></sup></span></li>
+              <li data-step="1"><span class="tl-date" data-i18n="tl.d2">15 May 2015</span> <span data-i18n="tl.p2">A directive raises the warning to 90% of the front and back, the rule still in force. The company keeps printing 75% for years.<sup><a class="fn" href="#src-4" aria-label="Source 4">4</a></sup></span></li>
+              <li data-step="2"><span class="tl-date" data-i18n="tl.d3">28 Aug 2022</span> <span data-i18n="tl.p3">The Supreme Court upholds the 90% rule.<sup><a class="fn" href="#src-9" aria-label="Source 9">9</a></sup></span></li>
+              <li data-step="3"><span class="tl-date" data-i18n="tl.d4">3 Feb 2025</span> <span data-i18n="tl.p4">The health ministry approves warnings on 100% of both faces, with the brand name moved to the underside on a drab Pantone 448C ground.<sup><a class="fn" href="#src-7" aria-label="Source 7">7</a></sup></span></li>
+              <li data-step="4"><span class="tl-date" data-i18n="tl.d5">Early Jul 2025</span> <span data-i18n="tl.p5">Surya Nepal files a writ against the 100% rule (about 2 July), and days later a short-term interim order from the Supreme Court blocks it, so the planned 17 August start never takes effect. We found no final ruling as of December 2026, so 90% remains the rule.<sup><a class="fn" href="#src-21" aria-label="Source 21">21</a></sup><sup><a class="fn" href="#src-8" aria-label="Source 8">8</a></sup></span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · CHAPTER I · SURYA · ring: the smoke becomes a sun -->
+  <section class="room zone chapter ch-surya" id="surya" data-form="sun" data-beats="4" data-layout="ring" aria-labelledby="surya-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="#e0b56a" opacity=".35"><circle cx="100" cy="100" r="44"/><path d="M100 10v30M100 160v30M10 100h30M160 100h30M36 36l21 21M143 143l21 21M164 36l-21 21M57 143l-21 21" stroke="#e0b56a" stroke-width="6"/></g></svg>
+      <p class="ghost" aria-hidden="true" data-i18n="surya.ghost">सूर्य</p>
+
+      <div class="beat b-title" data-b="0">
+        <p class="eyebrow" data-i18n="surya.eyebrow">Chapter I · <span class="dev" lang="ne">पहिलो अध्याय</span></p>
+        <h2 id="surya-h" class="brand-title bt-ring" aria-label="Surya" data-i18n-attr="aria-label:brand.surya"><span class="bt-a" aria-hidden="true" data-i18n="surya.t1">Sur</span><span class="bt-b" aria-hidden="true" data-i18n="surya.t2">ya</span></h2>
+        <p class="ch-gloss"><span class="numeral" aria-hidden="true">I</span> <span class="ch-gloss-en" data-i18n="surya.gloss">Nepali for “sun”</span></p>
+      </div>
+
+      <div class="beat b-ring" data-b="1">
+        <ul class="ring" aria-label="Surya lines on record" data-i18n-attr="aria-label:surya.ringAria">
+          <li style="--a:-90deg" data-i18n="name.suryaLegend">Surya Legend</li>
+          <li style="--a:-18deg" data-i18n="name.surya24">Surya 24 Carat</li>
+          <li style="--a:54deg" data-i18n="name.suryaKings">Surya Luxury Kings</li>
+          <li style="--a:126deg" data-i18n="name.suryaFusion">Surya Fusion</li>
+          <li style="--a:198deg" data-i18n="name.suryaSlick">Surya Slick Bolt</li>
+        </ul>
+        <p class="ring-text" data-i18n="surya.b1">Surya is the company's flagship and shares its name. Its own brand page lists three Surya lines; a July 2025 report adds two more.<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup><sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup></p>
+      </div>
+
+      <div class="beat b-pack" data-b="2">
+        <svg class="pack" viewBox="0 0 240 330" role="img" aria-labelledby="pack-surya-t">
+          <title id="pack-surya-t" data-i18n="surya.packTitle">Abstract pack drawing for Surya: a narrow band of red, cream and gold over a large dark warning field. Interpretive, not taken from a real pack.</title>
+          <use href="#pack-body"/>
+          <rect x="20" y="40" width="160" height="27" fill="#f3ead8"/>
+          <rect x="20" y="40" width="92" height="27" fill="#c8102e"/>
+          <rect x="20" y="66" width="160" height="2" fill="#c9a227"/>
+          <polygon points="180,40 214,22 214,49 180,67" fill="#9d0c24"/>
+          <polygon points="20,40 54,22 214,22 180,40" fill="#e6d9bf"/>
+          <polygon points="54,22 122,22 112,40 20,40" fill="#a50d26"/>
+        </svg>
+        <div class="pack-copy">
+          <h3 class="h3" data-i18n="ch.pack">Pack design</h3>
+          <p data-i18n="surya.pack1">The brand lives in a strip. From 2015 the law has kept 90% of the front and back for the pictorial warning, so the colour coding survives in the top tenth of each face and on the lid.<sup><a class="fn" href="#src-4" aria-label="Source 4">4</a></sup></p>
+          <p data-i18n="surya.pack2">The drawing pairs red with a cream ground and a thin gold rule, the colours commonly linked to a flagship line in this trade.</p>
+          <ul class="swatches" aria-label="Interpretive palette for Surya" data-i18n-attr="aria-label:surya.swAria">
+            <li data-i18n="sw.red"><i style="--c:#c8102e"></i>Red <code>#C8102E</code></li>
+            <li data-i18n="sw.gold"><i style="--c:#c9a227"></i>Gold <code>#C9A227</code></li>
+            <li data-i18n="sw.cream"><i style="--c:#f3ead8"></i>Cream <code>#F3EAD8</code></li>
+          </ul>
+          <p class="swatch-note" data-i18n="sw.note">Interpretive palette, not taken from real packs.</p>
+        </div>
+      </div>
+
+      <div class="beat b-record" data-b="3">
+        <h3 class="h3" data-i18n="surya.recordH">Two dated moments</h3>
+        <p class="beat-text" data-i18n="surya.p2">Two dated moments are on record. Surya Lights went on sale in May 2002, at first only in selected Kathmandu outlets,<sup><a class="fn" href="#src-11" aria-label="Source 11">11</a></sup> a name that today's law would not allow, because Nepal bans “light” and “mild” as misleading descriptors.<sup><a class="fn" href="#src-6" aria-label="Source 6">6</a></sup> In 2021 the trade press reported the company's claim that Surya Red and Surya Blue were the two largest brands by consumption in the country.<sup><a class="fn" href="#src-5" aria-label="Source 5">5</a></sup></p>
+        <button type="button" class="rec-open" aria-controls="rec-surya" data-cursor-label="Read the full record" data-i18n-attr="data-cursor-label:rec.open"><span class="roll" data-i18n="rec.open">Read the full record</span></button>
+      </div>
+
+      <dialog class="record" id="rec-surya" aria-labelledby="rec-surya-h" data-lenis-prevent>
+        <div class="record-inner">
+          <button type="button" class="rec-close" data-i18n="rec.close">Close</button>
+          <h3 class="h3" id="rec-surya-h" data-i18n="ch.history">History and maker</h3>
+          <div class="prose">
+            <p class="dropcap" data-i18n="surya.p1">Surya is the company's flagship and shares its name. On Surya Nepal's own brand page the line appears three times: Surya Legend, Surya 24 Carat and Surya Luxury Kings.<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup> A July 2025 report on the company adds Surya Fusion and Surya Slick Bolt.<sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup></p>
+            <p data-i18n="surya.p3">Launch years for the current lines are not publicly documented.</p>
+          </div>
+          <h3 class="h3" data-i18n="surya.specTitle">Variants on record</h3>
+          <table class="spec">
+            <caption class="sr-only" data-i18n="surya.caption">Surya lines on record, with source, stick length, capsule and launch</caption>
+            <thead><tr><th scope="col" data-i18n="spec.line">Line</th><th scope="col" data-i18n="spec.listedBy">Listed by</th><th scope="col" data-i18n="spec.length">Length</th><th scope="col" data-i18n="spec.capsule">Capsule</th><th scope="col" data-i18n="spec.launch">Launch</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="name.suryaKings">Surya Luxury Kings</th><td data-label="Listed by" data-i18n-attr="data-label:spec.listedBy" data-i18n="spec.brandPage">Surya Nepal brand page<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup></td><td data-label="Length" data-i18n-attr="data-label:spec.length" data-i18n="spec.kingSize">King size (by name)</td><td data-label="Capsule" data-i18n-attr="data-label:spec.capsule" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Launch" data-i18n-attr="data-label:spec.launch" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+              <tr><th scope="row" data-i18n="name.surya24">Surya 24 Carat</th><td data-label="Listed by" data-i18n-attr="data-label:spec.listedBy" data-i18n="spec.brandPage">Surya Nepal brand page<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup></td><td data-label="Length" data-i18n-attr="data-label:spec.length" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Capsule" data-i18n-attr="data-label:spec.capsule" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Launch" data-i18n-attr="data-label:spec.launch" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+              <tr><th scope="row" data-i18n="name.suryaLegend">Surya Legend</th><td data-label="Listed by" data-i18n-attr="data-label:spec.listedBy" data-i18n="spec.brandPage">Surya Nepal brand page<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup></td><td data-label="Length" data-i18n-attr="data-label:spec.length" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Capsule" data-i18n-attr="data-label:spec.capsule" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Launch" data-i18n-attr="data-label:spec.launch" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+              <tr><th scope="row" data-i18n="name.suryaFusion">Surya Fusion</th><td data-label="Listed by" data-i18n-attr="data-label:spec.listedBy" data-i18n="spec.nba">New Business Age, Jul 2025<sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup></td><td data-label="Length" data-i18n-attr="data-label:spec.length" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Capsule" data-i18n-attr="data-label:spec.capsule" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Launch" data-i18n-attr="data-label:spec.launch" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+              <tr><th scope="row" data-i18n="name.suryaSlick">Surya Slick Bolt</th><td data-label="Listed by" data-i18n-attr="data-label:spec.listedBy" data-i18n="spec.nba">New Business Age, Jul 2025<sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup></td><td data-label="Length" data-i18n-attr="data-label:spec.length" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Capsule" data-i18n-attr="data-label:spec.capsule" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Launch" data-i18n-attr="data-label:spec.launch" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+              <tr><th scope="row" data-i18n="name.suryaLights">Surya Lights <span class="tag" data-i18n="spec.historical">historical</span></th><td data-label="Listed by" data-i18n-attr="data-label:spec.listedBy" data-i18n="spec.tht">The Himalayan Times, 2002<sup><a class="fn" href="#src-11" aria-label="Source 11">11</a></sup></td><td data-label="Length" data-i18n-attr="data-label:spec.length" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Capsule" data-i18n-attr="data-label:spec.capsule" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Launch" data-i18n-attr="data-label:spec.launch" data-i18n="spec.may2002">May 2002</td></tr>
+            </tbody>
+          </table>
+          <p class="spec-note" data-i18n="surya.specNote">Maker of every line: Surya Nepal Pvt. Ltd. Flavour descriptors are left out on purpose.</p>
+          <!-- the one photograph on the site (captain's choice: archive figure only). Freely licensed (CC0); toned to grey; see img/packs/CREDITS.md -->
+          <figure class="archive">
+            <img src="img/packs/surya-luxury-kings-1-900.webp" width="900" height="900" loading="lazy" decoding="async"
+              alt="Black-and-white photograph of an older Surya Luxury Kings cigarette pack with a crest and no health warning." data-i18n-attr="alt:arch.alt">
+            <figcaption>
+              <span class="lbl archive-label" data-i18n="arch.label">From the archive</span>
+              <span class="archive-cap" data-i18n="arch.cap">Surya Luxury Kings: a 2013 pack design, no longer sold, photographed before Nepal's pictorial health warnings appeared on this pack.</span>
+              <span class="archive-credit" data-i18n="arch.credit">Photo: <a class="link" href="https://commons.wikimedia.org/wiki/File:Surya,_luxury_kings,_International_Class,_cigarettes_made_in_Nepal.JPG" rel="noopener">Alf van Beem</a>, <a class="link" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, via Wikimedia Commons.</span>
+              <span class="archive-tm" data-i18n="arch.tm">Surya is a trademark of Surya Nepal Pvt. Ltd.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- 04 · CHAPTER II · SHIKHAR ICE · stair: the smoke becomes a ridge -->
+  <section class="room zone chapter ch-shikhar" id="shikhar" data-form="ridge" data-beats="4" data-layout="stair" aria-labelledby="shikhar-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="none" stroke="#9fd6e4" stroke-width="5" opacity=".4"><path d="M0 92L36 70L66 80L108 46L140 58L174 22L204 52L240 44L270 64L300 58"/></g></svg>
+      <p class="ghost" aria-hidden="true" data-i18n="shikhar.ghost">शिखर</p>
+
+      <div class="beat b-title" data-b="0">
+        <p class="eyebrow" data-i18n="shikhar.eyebrow">Chapter II · <span class="dev" lang="ne">दोस्रो अध्याय</span></p>
+        <h2 id="shikhar-h" class="brand-title bt-stair" aria-label="Shikhar ICE" data-i18n-attr="aria-label:brand.shikharIce"><span class="bt-a" aria-hidden="true" data-i18n="shikhar.t1">Shi</span><span class="bt-b" aria-hidden="true" data-i18n="shikhar.t2">khar</span><span class="bt-c rm" aria-hidden="true" data-i18n="brand.ice">ICE</span></h2>
+        <p class="ch-gloss"><span class="numeral" aria-hidden="true">II</span> <span class="ch-gloss-en" data-i18n="shikhar.gloss">Nepali for “summit”</span></p>
+      </div>
+
+      <div class="beat b-step" data-b="1">
+        <h3 class="h3" data-i18n="ch.history">History and maker</h3>
+        <p class="beat-text" data-i18n="shikhar.p1">Shikhar Filter Kings is on Surya Nepal's own brand page.<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup> Its menthol line is sold as Shikhar Ice Rush, listed among the company's brands by July 2025,<sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup> and shortened to Shikhar ICE on shop shelves and cafe menus.</p>
+      </div>
+
+      <div class="beat b-pack" data-b="2">
+        <svg class="pack" viewBox="0 0 240 330" role="img" aria-labelledby="pack-shikhar-t">
+          <title id="pack-shikhar-t" data-i18n="shikhar.packTitle">Abstract pack drawing for Shikhar ICE: a narrow band of deep blue, ice teal and silver over a large dark warning field. Interpretive, not taken from a real pack.</title>
+          <use href="#pack-body"/>
+          <rect x="20" y="40" width="160" height="27" fill="#0b3d91"/>
+          <polygon points="120,40 180,40 180,67 96,67" fill="#38b6d8"/>
+          <rect x="20" y="65" width="160" height="2" fill="#e8eef2"/>
+          <polygon points="180,40 214,22 214,49 180,67" fill="#2593b3"/>
+          <polygon points="20,40 54,22 214,22 180,40" fill="#0a3278"/>
+          <polygon points="140,22 214,22 180,40 112,40" fill="#2fa3c4"/>
+        </svg>
+        <div class="pack-copy">
+          <h3 class="h3" data-i18n="ch.pack">Pack design</h3>
+          <p data-i18n="shikhar.pack1">The drawing uses deep blue, ice teal and silver-white, the cold palette commonly used for menthol lines. As with the other two, the brand gets only the top tenth of each face.</p>
+          <ul class="swatches" aria-label="Interpretive palette for Shikhar ICE" data-i18n-attr="aria-label:shikhar.swAria">
+            <li data-i18n="sw.deepBlue"><i style="--c:#0b3d91"></i>Deep blue <code>#0B3D91</code></li>
+            <li data-i18n="sw.iceTeal"><i style="--c:#38b6d8"></i>Ice teal <code>#38B6D8</code></li>
+            <li data-i18n="sw.silver"><i style="--c:#e8eef2"></i>Silver <code>#E8EEF2</code></li>
+          </ul>
+          <p class="swatch-note" data-i18n="sw.note">Interpretive palette, not taken from real packs.</p>
+        </div>
+      </div>
+
+      <div class="beat b-record" data-b="3">
+        <h3 class="h3" data-i18n="shikhar.recordH">One dated extension</h3>
+        <p class="beat-text" data-i18n="shikhar.p2">The Shikhar family has one dated extension: Shikhar Lights, launched in December 2004 as a lighter version of Shikhar Filter Kings, in a red-and-white pack.<sup><a class="fn" href="#src-12" aria-label="Source 12">12</a></sup> That is the only pack colour of the three brands documented in print.</p>
+        <p class="beat-text" data-i18n="shikhar.p3">Shikhar Ice Rush is absent from older brand lists. Its launch year is not publicly documented, and neither is whether it uses a capsule filter.</p>
+        <button type="button" class="rec-open" aria-controls="rec-shikhar" data-cursor-label="Read the full record" data-i18n-attr="data-cursor-label:rec.open"><span class="roll" data-i18n="rec.open">Read the full record</span></button>
+      </div>
+
+      <dialog class="record" id="rec-shikhar" aria-labelledby="rec-shikhar-h" data-lenis-prevent>
+        <div class="record-inner">
+          <button type="button" class="rec-close" data-i18n="rec.close">Close</button>
+          <h3 class="h3" id="rec-shikhar-h" data-i18n="spec.sheet">Spec sheet</h3>
+          <dl class="specdl">
+            <div><dt data-i18n="spec.tradeName">Trade name</dt><dd data-i18n="name.iceRushFn">Shikhar Ice Rush<sup><a class="fn" href="#src-2" aria-label="Source 2">2</a></sup></dd></div>
+            <div><dt data-i18n="spec.shelfName">Shelf name</dt><dd data-i18n="name.shikharIce">Shikhar ICE</dd></div>
+            <div><dt data-i18n="spec.parent">Parent line</dt><dd data-i18n="name.filterKingsFn">Shikhar Filter Kings<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup></dd></div>
+            <div><dt data-i18n="spec.maker">Maker</dt><dd data-i18n="maker.name">Surya Nepal Pvt. Ltd.</dd></div>
+            <div><dt data-i18n="spec.flavour">Flavour type</dt><dd data-i18n="spec.mentholFn">Menthol<sup><a class="fn" href="#src-10" aria-label="Source 10">10</a></sup></dd></div>
+            <div><dt data-i18n="spec.packCount">Pack count</dt><dd data-i18n="spec.twenty">20 sticks (retail listings)</dd></div>
+            <div><dt data-i18n="spec.stickLength">Stick length</dt><dd class="nd" data-i18n="nd">Not publicly documented</dd></div>
+            <div><dt data-i18n="spec.capsule">Capsule</dt><dd class="nd" data-i18n="nd">Not publicly documented</dd></div>
+            <div><dt data-i18n="spec.launch">Launch</dt><dd class="nd" data-i18n="nd.by2025">Not publicly documented (on sale by 2025)</dd></div>
+          </dl>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- 05 · CHAPTER III · PILOT · strip: the smoke becomes a contrail; the room travels sideways -->
+  <section class="room zone chapter ch-pilot" id="pilot" data-form="contrail" data-beats="4" data-layout="strip" aria-labelledby="pilot-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 300 60" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="#cfc6b6" opacity=".35"><path d="M0 40C80 36 170 30 300 16L300 22C170 36 80 44 0 52Z"/></g></svg>
+      <div class="strip">
+        <div class="beat panel b-title" data-b="0">
+          <p class="eyebrow" data-i18n="pilot.eyebrow">Chapter III · <span class="dev" lang="ne">तेस्रो अध्याय</span></p>
+          <h2 id="pilot-h" class="brand-title bt-strip"><span data-i18n="pilot.title">Pilot</span></h2>
+          <p class="ch-gloss"><span class="numeral" aria-hidden="true">III</span> <span class="ch-gloss-en" data-i18n="pilot.gloss">the English word, kept as it is</span></p>
+        </div>
+        <div class="beat panel b-step" data-b="1">
+          <h3 class="h3" data-i18n="ch.history">History and maker</h3>
+          <p class="beat-text" data-i18n="pilot.p1">Pilot is sold as Pilot Filter and appears on Surya Nepal's own brand page beside Surya and Shikhar.<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup> Of the three names it is the only one that is not Nepali: it is the English word, borrowed whole.</p>
+        </div>
+        <div class="beat panel b-pack" data-b="2">
+          <svg class="pack" viewBox="0 0 240 330" role="img" aria-labelledby="pack-pilot-t">
+            <title id="pack-pilot-t" data-i18n="pilot.packTitle">Abstract pack drawing for Pilot: a narrow band of navy, white and red over a large dark warning field. Interpretive, not taken from a real pack.</title>
+            <use href="#pack-body"/>
+            <rect x="20" y="40" width="160" height="27" fill="#1b2a4a"/>
+            <rect x="20" y="50" width="160" height="7" fill="#f4f1ea"/>
+            <rect x="140" y="40" width="22" height="27" fill="#d22630"/>
+            <polygon points="180,40 214,22 214,49 180,67" fill="#121d35"/>
+            <polygon points="20,40 54,22 214,22 180,40" fill="#24365e"/>
+          </svg>
+          <div class="pack-copy">
+            <h3 class="h3" data-i18n="ch.pack">Pack design</h3>
+            <p data-i18n="pilot.pack1">The drawing uses navy and white with a single red block. The same rule applies to every pack in the country: the warning comes first, the brand gets the top tenth.</p>
+            <ul class="swatches" aria-label="Interpretive palette for Pilot" data-i18n-attr="aria-label:pilot.swAria">
+              <li data-i18n="sw.navy"><i style="--c:#1b2a4a"></i>Navy <code>#1B2A4A</code></li>
+              <li data-i18n="sw.white"><i style="--c:#f4f1ea"></i>White <code>#F4F1EA</code></li>
+              <li data-i18n="sw.red"><i style="--c:#d22630"></i>Red <code>#D22630</code></li>
+            </ul>
+            <p class="swatch-note" data-i18n="sw.note">Interpretive palette, not taken from real packs.</p>
+          </div>
+        </div>
+        <div class="beat panel b-record" data-b="3">
+          <h3 class="h3" data-i18n="pilot.recordH">What is not on record</h3>
+          <p class="beat-text" data-i18n="pilot.p2">Little else is on public record. No launch year, no line extensions and no format details have been published. We found no evidence of slim, menthol or capsule versions, which is not proof that none exist.</p>
+          <button type="button" class="rec-open" aria-controls="rec-pilot" data-cursor-label="Read the full record" data-i18n-attr="data-cursor-label:rec.open"><span class="roll" data-i18n="rec.open">Read the full record</span></button>
+        </div>
+      </div>
+
+      <dialog class="record" id="rec-pilot" aria-labelledby="rec-pilot-h" data-lenis-prevent>
+        <div class="record-inner">
+          <button type="button" class="rec-close" data-i18n="rec.close">Close</button>
+          <h3 class="h3" id="rec-pilot-h" data-i18n="spec.sheet">Spec sheet</h3>
+          <dl class="specdl">
+            <div><dt data-i18n="spec.tradeName">Trade name</dt><dd data-i18n="name.pilotFilterFn">Pilot Filter<sup><a class="fn" href="#src-3" aria-label="Source 3">3</a></sup></dd></div>
+            <div><dt data-i18n="spec.maker">Maker</dt><dd data-i18n="maker.name">Surya Nepal Pvt. Ltd.</dd></div>
+            <div><dt data-i18n="spec.linesFound">Lines found</dt><dd data-i18n="spec.pilotOnly">Pilot Filter only</dd></div>
+            <div><dt data-i18n="spec.packCount">Pack count</dt><dd class="nd" data-i18n="nd">Not publicly documented</dd></div>
+            <div><dt data-i18n="spec.stickLength">Stick length</dt><dd class="nd" data-i18n="nd">Not publicly documented</dd></div>
+            <div><dt data-i18n="spec.capsule">Capsule</dt><dd class="nd" data-i18n="nd">Not publicly documented</dd></div>
+            <div><dt data-i18n="spec.launch">Launch</dt><dd class="nd" data-i18n="nd">Not publicly documented</dd></div>
+          </dl>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- 06 · COMPARISON · three plumes that merge where the maker is named -->
+  <section class="room zone compare" id="compare" data-form="plumes" data-beats="4" aria-labelledby="compare-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 300 160" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="#cfc6b6" opacity=".3"><path d="M60 160C50 110 80 70 70 10L84 10C92 70 66 110 76 160Z"/><path d="M146 160C136 110 166 70 156 10L170 10C178 70 152 110 162 160Z"/><path d="M232 160C222 110 252 70 242 10L256 10C264 70 238 110 248 160Z"/></g></svg>
+      <div class="cmp-head">
+        <p class="eyebrow" data-i18n="cmp.eyebrow">06 · Side by side · <span class="dev" lang="ne">तुलना</span></p>
+        <h2 id="compare-h" class="cmp-title"><span data-i18n="cmp.h2a">The three brands,</span> <span data-i18n="cmp.h2b">side by side</span></h2>
+      </div>
+
+      <!-- the real table: always in the DOM for screen readers; shown as is without motion -->
+      <div class="table-scroll cmp-table">
+        <table class="cmp">
+          <caption class="sr-only" data-i18n="cmp.caption">Comparison of Surya, Shikhar ICE and Pilot</caption>
+          <thead>
+            <tr><td></td>
+              <th scope="col" data-preview="surya" data-i18n="cmp.surya"><span class="cmp-num">I</span> Surya</th>
+              <th scope="col" data-preview="shikhar" data-i18n="cmp.shikhar"><span class="cmp-num">II</span> Shikhar <span class="rm" data-i18n="brand.ice">ICE</span></th>
+              <th scope="col" data-preview="pilot" data-i18n="cmp.pilot"><span class="cmp-num">III</span> Pilot</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="cmp.means">Name means</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" data-i18n="cmp.sun"><span class="dev" lang="ne">सूर्य</span>, sun</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="cmp.summit"><span class="dev" lang="ne">शिखर</span>, summit</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" data-i18n="cmp.english">The English word</td></tr>
+            <tr><th scope="row" data-i18n="cmp.names">Names on record</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" data-i18n="cmp.suryaNames">Luxury Kings, 24 Carat, Legend, Fusion, Slick Bolt</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="name.iceRush">Shikhar Ice Rush</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" data-i18n="name.pilotFilter">Pilot Filter</td></tr>
+            <tr><th scope="row" data-i18n="spec.maker">Maker</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" data-i18n="maker.name">Surya Nepal Pvt. Ltd.</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="maker.name">Surya Nepal Pvt. Ltd.</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" data-i18n="maker.name">Surya Nepal Pvt. Ltd.</td></tr>
+            <tr><th scope="row" data-i18n="spec.flavour">Flavour type</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" class="nd" data-i18n="cmp.notGiven">Not given</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="spec.menthol">Menthol</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" class="nd" data-i18n="cmp.notGiven">Not given</td></tr>
+            <tr><th scope="row" data-i18n="cmp.capsule">Capsule filter</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" class="nd" data-i18n="nd">Not publicly documented</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+            <tr><th scope="row" data-i18n="spec.launch">Launch</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" class="nd" data-i18n="cmp.suryaLaunch">Current lines not publicly documented</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" class="nd" data-i18n="nd.by2025">Not publicly documented (on sale by 2025)</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" class="nd" data-i18n="nd">Not publicly documented</td></tr>
+            <tr><th scope="row" data-i18n="cmp.dated">Dated history</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" data-i18n="cmp.suryaDated">Surya Lights, May 2002</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="cmp.shikharDated">Shikhar Lights, Dec 2004 (red-and-white pack)</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" class="nd" data-i18n="cmp.none">None found</td></tr>
+            <tr><th scope="row" data-i18n="cmp.palette">Drawn palette<br><span class="th-note" data-i18n="cmp.paletteNote">interpretive palette</span></th>
+              <td data-label="Surya" data-i18n-attr="data-label:brand.surya" data-i18n="cmp.suryaPal"><span class="dots" aria-hidden="true"><i style="--c:#c8102e"></i><i style="--c:#c9a227"></i><i style="--c:#f3ead8"></i></span> Red, gold, cream</td>
+              <td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="cmp.shikharPal"><span class="dots" aria-hidden="true"><i style="--c:#0b3d91"></i><i style="--c:#38b6d8"></i><i style="--c:#e8eef2"></i></span> Deep blue, ice teal, silver</td>
+              <td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" data-i18n="cmp.pilotPal"><span class="dots" aria-hidden="true"><i style="--c:#1b2a4a"></i><i style="--c:#f4f1ea"></i><i style="--c:#d22630"></i></span> Navy, white, red</td></tr>
+            <tr><th scope="row" data-i18n="cmp.warning">Warning area in force</th><td data-label="Surya" data-i18n-attr="data-label:brand.surya" data-i18n="cmp.ninety">90% of front and back</td><td data-label="Shikhar ICE" data-i18n-attr="data-label:brand.shikharIce" data-i18n="cmp.ninety">90% of front and back</td><td data-label="Pilot" data-i18n-attr="data-label:brand.pilot" data-i18n="cmp.ninety">90% of front and back</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- the staged version (motion only): three columns crowned by plumes; beats reveal rows; the maker row merges -->
+      <div class="plumes" aria-hidden="true">
+        <div class="pl-cols">
+          <span class="pl-col" data-preview="surya" data-i18n="cmp.surya"><span class="cmp-num">I</span> Surya</span>
+          <span class="pl-col" data-preview="shikhar" data-i18n="cmp.shikhar"><span class="cmp-num">II</span> Shikhar <span class="rm" data-i18n="brand.ice">ICE</span></span>
+          <span class="pl-col" data-preview="pilot" data-i18n="cmp.pilot"><span class="cmp-num">III</span> Pilot</span>
+        </div>
+        <div class="beat pl-group" data-b="0">
+          <div class="pl-row"><span class="pl-k" data-i18n="cmp.means">Name means</span><span data-i18n="cmp.sun"><span class="dev" lang="ne">सूर्य</span>, sun</span><span data-i18n="cmp.summit"><span class="dev" lang="ne">शिखर</span>, summit</span><span data-i18n="cmp.english">The English word</span></div>
+          <div class="pl-row"><span class="pl-k" data-i18n="cmp.names">Names on record</span><span data-i18n="cmp.suryaNames">Luxury Kings, 24 Carat, Legend, Fusion, Slick Bolt</span><span data-i18n="name.iceRush">Shikhar Ice Rush</span><span data-i18n="name.pilotFilter">Pilot Filter</span></div>
+        </div>
+        <div class="beat pl-group" data-b="1">
+          <div class="pl-row pl-merge"><span class="pl-k" data-i18n="spec.maker">Maker</span><span class="pl-one" data-i18n="maker.name">Surya Nepal Pvt. Ltd.</span></div>
+          <p class="pl-thesis" data-i18n="cmp.thesis">Three names, one maker.</p>
+        </div>
+        <div class="beat pl-group" data-b="2">
+          <div class="pl-row"><span class="pl-k" data-i18n="spec.flavour">Flavour type</span><span class="nd" data-i18n="cmp.notGiven">Not given</span><span data-i18n="spec.menthol">Menthol</span><span class="nd" data-i18n="cmp.notGiven">Not given</span></div>
+          <div class="pl-row"><span class="pl-k" data-i18n="cmp.capsule">Capsule filter</span><span class="nd" data-i18n="nd">Not publicly documented</span><span class="nd" data-i18n="nd">Not publicly documented</span><span class="nd" data-i18n="nd">Not publicly documented</span></div>
+          <div class="pl-row"><span class="pl-k" data-i18n="spec.launch">Launch</span><span class="nd" data-i18n="cmp.suryaLaunch">Current lines not publicly documented</span><span class="nd" data-i18n="nd.by2025">Not publicly documented (on sale by 2025)</span><span class="nd" data-i18n="nd">Not publicly documented</span></div>
+        </div>
+        <div class="beat pl-group" data-b="3">
+          <div class="pl-row"><span class="pl-k" data-i18n="cmp.dated">Dated history</span><span data-i18n="cmp.suryaDated">Surya Lights, May 2002</span><span data-i18n="cmp.shikharDated">Shikhar Lights, Dec 2004 (red-and-white pack)</span><span class="nd" data-i18n="cmp.none">None found</span></div>
+          <div class="pl-row"><span class="pl-k" data-i18n="cmp.palette">Drawn palette<br><span class="th-note" data-i18n="cmp.paletteNote">interpretive palette</span></span><span data-i18n="cmp.suryaPal"><span class="dots"><i style="--c:#c8102e"></i><i style="--c:#c9a227"></i><i style="--c:#f3ead8"></i></span> Red, gold, cream</span><span data-i18n="cmp.shikharPal"><span class="dots"><i style="--c:#0b3d91"></i><i style="--c:#38b6d8"></i><i style="--c:#e8eef2"></i></span> Deep blue, ice teal, silver</span><span data-i18n="cmp.pilotPal"><span class="dots"><i style="--c:#1b2a4a"></i><i style="--c:#f4f1ea"></i><i style="--c:#d22630"></i></span> Navy, white, red</span></div>
+          <div class="pl-row"><span class="pl-k" data-i18n="cmp.warning">Warning area in force</span><span data-i18n="cmp.ninety">90% of front and back</span><span data-i18n="cmp.ninety">90% of front and back</span><span data-i18n="cmp.ninety">90% of front and back</span></div>
+        </div>
+      </div>
+      <p class="spec-note cmp-note" data-i18n="cmp.note">Sources are cited in each chapter. “Not given” means this study names no flavour for that brand.</p>
+    </div>
+  </section>
+
+  <!-- 07 · HEALTH · the smoke takes the shape of lungs; the deaths estimate counts while you read -->
+  <section class="room zone health" id="health" data-form="lungs" data-beats="2" aria-labelledby="health-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="#cfc6b6" opacity=".3"><path d="M92 40C70 42 40 70 32 110C26 140 30 168 44 176C60 184 84 176 90 160C94 140 94 80 92 40Z"/><path d="M108 40C130 42 160 70 168 110C174 140 170 168 156 176C140 184 116 176 110 160C106 140 106 80 108 40Z"/><path d="M97 4H103V40L118 58L114 62L100 46L86 62L82 58L97 40Z"/></g></svg>
+      <div class="beat b-deaths" data-b="0">
+        <p class="eyebrow" data-i18n="health.eyebrow">07 · Health and quitting · <span class="dev" lang="ne">स्वास्थ्य</span></p>
+        <h2 id="health-h" class="split-title"><span class="st-a" data-i18n="health.h2a">Health facts</span> <span class="st-b" data-i18n="health.h2b">and help to quit</span></h2>
+        <div class="deaths">
+          <p class="deaths-pre" data-i18n="death.pre">Since you reached this room, an estimated</p>
+          <p class="deaths-n" id="deaths-n"><span class="odo-live">0</span></p>
+          <p class="deaths-post" data-i18n="death.post">people have died from tobacco worldwide.</p>
+          <p class="deaths-note" data-i18n="death.note">Estimate, based on WHO's annual figure: more than 7 million deaths a year, including over 1.6 million non-smokers, or about one death every 4.5 seconds. The count runs at that average rate; it does not track real deaths.<sup><a class="fn" href="#src-13" aria-label="Source 13">13</a></sup></p>
+        </div>
+      </div>
+      <div class="beat b-stats" data-b="1">
+        <dl class="stats">
+          <div><dt data-i18n="stat.deaths">Deaths from tobacco every year, worldwide<sup><a class="fn" href="#src-13" aria-label="Source 13">13</a></sup></dt><dd class="odo" data-i18n="stat.deathsN">7 million+</dd></div>
+          <div><dt data-i18n="stat.passive">Of those, non-smokers exposed to second-hand smoke<sup><a class="fn" href="#src-13" aria-label="Source 13">13</a></sup></dt><dd class="odo" data-i18n="stat.passiveN">1.6 million+</dd></div>
+          <div><dt data-i18n="stat.chem">Chemicals in cigarette smoke; at least 69 can cause cancer<sup><a class="fn" href="#src-15" aria-label="Source 15">15</a></sup></dt><dd class="odo" data-i18n="stat.chemN">7,000+</dd></div>
+          <div><dt data-i18n="stat.us">Deaths in the United States caused by smoking<sup><a class="fn" href="#src-16" aria-label="Source 16">16</a></sup></dt><dd class="odo" data-i18n="stat.usN">1 in 5</dd></div>
+        </dl>
+        <p class="beat-text health-lede" data-i18n="health.lede">WHO counts 1.2 billion tobacco users; about 80% of them live in low- and middle-income countries, Nepal among them.<sup><a class="fn" href="#src-13" aria-label="Source 13">13</a></sup> Tobacco is a risk factor for more than 20 types and subtypes of cancer.<sup><a class="fn" href="#src-13" aria-label="Source 13">13</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07b · QUIT CLOCK · scrolling up advances time since the last cigarette; the lungs clear -->
+  <section class="room zone quit" id="quit" data-form="lungs-clear" data-beats="8" aria-labelledby="quit-h">
+    <div class="stage">
+      <svg class="sil" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#smoky)" fill="#cfc6b6" opacity=".14"><path d="M92 40C70 42 40 70 32 110C26 140 30 168 44 176C60 184 84 176 90 160C94 140 94 80 92 40Z"/><path d="M108 40C130 42 160 70 168 110C174 140 170 168 156 176C140 184 116 176 110 160C106 140 106 80 108 40Z"/></g></svg>
+      <h2 id="quit-h" class="quit-h" data-i18n="quit.title">After the last cigarette</h2>
+      <p class="quit-hint" data-i18n="quit.hint">Scroll up to move the clock forward.</p>
+      <ol class="quit-steps">
+        <li class="beat" data-b="0"><span class="q-t" data-i18n="quit.t1">20 minutes</span><span class="q-d" data-i18n="quit.d1">Heart rate and blood pressure drop.</span></li>
+        <li class="beat" data-b="1"><span class="q-t" data-i18n="quit.t2">12 hours</span><span class="q-d" data-i18n="quit.d2">Carbon monoxide in the blood drops to normal.</span></li>
+        <li class="beat" data-b="2"><span class="q-t" data-i18n="quit.t3">2–12 weeks</span><span class="q-d" data-i18n="quit.d3">Circulation improves and lung function increases.</span></li>
+        <li class="beat" data-b="3"><span class="q-t" data-i18n="quit.t4">1–9 months</span><span class="q-d" data-i18n="quit.d4">Coughing and shortness of breath decrease.</span></li>
+        <li class="beat" data-b="4"><span class="q-t" data-i18n="quit.t5">1 year</span><span class="q-d" data-i18n="quit.d5">Risk of coronary heart disease is about half that of a smoker.</span></li>
+        <li class="beat" data-b="5"><span class="q-t" data-i18n="quit.t6">5 years</span><span class="q-d" data-i18n="quit.d6">Stroke risk falls to that of a non-smoker 5 to 15 years after quitting.</span></li>
+        <li class="beat" data-b="6"><span class="q-t" data-i18n="quit.t7">10 years</span><span class="q-d" data-i18n="quit.d7">Lung cancer risk is about half that of a smoker; risk of cancers of the mouth, throat, oesophagus, bladder, cervix and pancreas falls.</span></li>
+        <li class="beat" data-b="7"><span class="q-t" data-i18n="quit.t8">15 years</span><span class="q-d" data-i18n="quit.d8">Risk of coronary heart disease is that of a non-smoker.</span></li>
+      </ol>
+      <div class="quit-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="src-line quit-src" data-i18n="quit.src">Timeline from WHO.<sup><a class="fn" href="#src-14" aria-label="Source 14">14</a></sup></p>
+    </div>
+  </section>
+
+  <!-- 07c · HELP · static, always visible, never inside a scrubbed or fading element -->
+  <section class="help parch deckle zone" id="help" data-form="none" aria-labelledby="help-h">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="help.eyebrow">Help to quit</p>
+      <h2 id="help-h" class="help-h" data-i18n="lines.title">Helplines</h2>
+      <ul class="lines">
+        <li>
+          <span class="ln-c" data-i18n="lines.nepal">Nepal</span>
+          <a class="ln-n" href="tel:1132" data-cursor-label="Call 1132" data-i18n-attr="data-cursor-label:cursor.call1132">1132</a>
+          <span class="ln-d" data-i18n="lines.nepalD">National tobacco quit hotline, launched on World No Tobacco Day 2025 (WHO Nepal).<sup><a class="fn" href="#src-18" aria-label="Source 18">18</a></sup> <strong data-i18n="lines.verify">Verify locally.</strong></span>
+        </li>
+        <li>
+          <span class="ln-c" data-i18n="lines.india">India</span>
+          <a class="ln-n" href="tel:1800112356" data-cursor-label="Call the quit line" data-i18n-attr="data-cursor-label:cursor.callQuit">1800-11-2356</a>
+          <span class="ln-d" data-i18n="lines.indiaD">National Tobacco Quit Line (toll-free). For SMS support, give a missed call to 011-22901701.<sup><a class="fn" href="#src-19" aria-label="Source 19">19</a></sup></span>
+        </li>
+        <li>
+          <span class="ln-c" data-i18n="lines.us">United States</span>
+          <a class="ln-n" href="tel:18007848669" data-cursor-label="Call the quit line" data-i18n-attr="data-cursor-label:cursor.callQuit">1-800-784-8669</a>
+          <span class="ln-d" data-i18n="lines.usD">1-800-QUIT-NOW, routes to your state quitline.<sup><a class="fn" href="#src-20" aria-label="Source 20">20</a></sup></span>
+        </li>
+        <li>
+          <span class="ln-c" data-i18n="lines.else">Elsewhere</span>
+          <a class="ln-n ln-link" href="https://www.who.int/activities/quitting-tobacco" rel="noopener" data-i18n="lines.whoLink">WHO quit resources</a>
+          <span class="ln-d" data-i18n="lines.elseD">Your national health ministry or a doctor can point you to local help.</span>
+        </li>
+      </ul>
+      <p class="src-line" data-i18n="lines.src">Helplines change. Numbers listed December 2026; check with your health ministry or doctor.</p>
+      <div class="help-grid">
+        <div>
+          <h3 class="h3" data-i18n="helps.title">What helps</h3>
+          <p data-i18n="helps.p">WHO's 2024 guideline recommends varenicline, nicotine replacement therapy, bupropion or cytisine, together with support from a health worker and phone or text-message programmes.<sup><a class="fn" href="#src-17" aria-label="Source 17">17</a></sup> Medication and counselling together work better than either alone. A doctor or pharmacist can help you choose.</p>
+        </div>
+        <div>
+          <h3 class="h3" data-i18n="help.whenH">When to quit</h3>
+          <p data-i18n="quit.p">Quitting before 40 cuts the risk of dying early from smoking-related disease by about 90%.<sup><a class="fn" href="#src-15" aria-label="Source 15">15</a></sup> Most people need several attempts. A relapse is a normal part of quitting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · COLOPHON (the top of the page: the end) -->
+  <footer class="colophon zone" id="colophon" data-form="none" aria-labelledby="colophon-h">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="colo.eyebrow">08 · The end of the smoke · <span class="dev" lang="ne">स्रोत</span></p>
+      <h2 id="colophon-h" class="colo-h" data-i18n="colo.h2">Sources and disclaimer</h2>
+      <p class="rot-line colo-rot" data-i18n="rot.colo">What the smoke leaves behind: <span class="rot" data-words="rot.coloW">ash</span>.</p>
+      <div class="colo-grid">
+        <div class="disclaimer">
+          <p class="disc-main" data-i18n="colo.disclaimer">Independent design study. Not affiliated with, endorsed by, or sponsored by Surya Nepal Pvt. Ltd. or ITC Ltd. No products are sold or promoted.</p>
+          <p data-i18n="colo.tm">Trademarks belong to their owners. No logos or pack artwork are reproduced: the packs on this page are abstract drawings in an interpretive palette, not taken from real packs. Facts we could not confirm are marked “not publicly documented”.</p>
+          <p data-i18n="colo.kills">Smoking kills. If you smoke and want to stop, the <a class="link" href="#help" data-i18n="colo.killsLink">helplines are listed above</a>.</p>
+          <p class="type-credit" data-i18n="colo.type">Set in Grenze Gotisch, EB Garamond, Tiro Devanagari Hindi and IBM Plex Mono. The Nepali edition adds Rozha One and IBM Plex Sans Devanagari.</p>
+          <p class="type-credit" data-i18n="colo.code">Fonts, GSAP and Lenis are bundled with the page, which makes no network requests.</p>
+          <a class="back" href="#landing" data-cursor-label="Down to the ember" data-i18n-attr="data-cursor-label:cursor.downEmber" data-magnetic><span data-i18n="colo.back">Back to the ember <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 14l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        </div>
+        <ol class="sources">
+          <li id="src-1"><a href="https://itcportal.com/businesses/group-companies/surya-nepal.aspx" rel="noopener" data-i18n="src.1">ITC Ltd, “Surya Nepal”, group companies page.</a></li>
+          <li id="src-2"><a href="https://newbusinessage.com/news/44706/surya-nepal-sees-slight-dip-in-operating-revenue-amid-continued-tobacco-dependence-care-ratings/" rel="noopener" data-i18n="src.2">New Business Age, 18 Jul 2025, on Surya Nepal's revenue and brands.</a></li>
+          <li id="src-3"><a href="https://www.snpl.com.np/tobacco" rel="noopener" data-i18n="src.3">Surya Nepal Pvt. Ltd., tobacco brands page.</a></li>
+          <li id="src-4"><a href="https://academic.oup.com/ntr/article/22/12/2203/5822685" rel="noopener" data-i18n="src.4">Nicotine &amp; Tobacco Research 22(12), on Nepal's pictorial warnings and market share.</a></li>
+          <li id="src-5"><a href="https://tobaccoasia.com/features/nepal-%E2%80%93-land-of-lord-buddha-roof-of-the-world" rel="noopener" data-i18n="src.5">Tobacco Asia, 29 Jun 2021, feature on Nepal.</a></li>
+          <li id="src-6"><a href="https://www.tobaccocontrollaws.org/legislation/nepal/advertising-promotion-sponsorship" rel="noopener" data-i18n="src.6">Tobacco Control Laws, Nepal: advertising, promotion and sponsorship; misleading descriptors.</a></li>
+          <li id="src-7"><a href="https://vitalstrategies.org/nepal-achieves-a-public-health-milestone-by-becoming-the-first-country-to-fully-cover-cigarette-packs-with-pictorial-health-warnings" rel="noopener" data-i18n="src.7">Vital Strategies, Feb 2025, on the 100% warning directive.</a></li>
+          <li id="src-8"><a href="https://english.nepalnews.com/s/health/court-halts-tobacco-warning-rule-leaving-mandate-in-limbo/" rel="noopener" data-i18n="src.8">Nepal News, Nov 2025, “Court halts tobacco warning rule”.</a></li>
+          <li id="src-9"><a href="https://theunion.org/news/public-health-win-supreme-court-of-nepal-dismisses-industry-challenge" rel="noopener" data-i18n="src.9">The Union, 2022, Supreme Court of Nepal dismisses industry challenge.</a></li>
+          <li id="src-10" data-i18n="src.10">Retail product descriptions of Shikhar Ice Rush, Nepal, seen December 2026. Not linked: this page does not link to sellers.</li>
+          <li id="src-11"><a href="https://thehimalayantimes.com/business/surya-lights-launched" rel="noopener" data-i18n="src.11">The Himalayan Times, May 2002, “Surya Lights launched”.</a></li>
+          <li id="src-12"><a href="https://nepalitimes.com/new-products-25" rel="noopener" data-i18n="src.12">Nepali Times #226, 17 Dec 2004, new products: Shikhar Lights.</a></li>
+          <li id="src-13"><a href="https://www.who.int/news-room/fact-sheets/detail/tobacco" rel="noopener" data-i18n="src.13">WHO, Tobacco fact sheet, June 2026.</a></li>
+          <li id="src-14"><a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" rel="noopener" data-i18n="src.14">WHO, Health benefits of smoking cessation.</a></li>
+          <li id="src-15"><a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet" rel="noopener" data-i18n="src.15">US National Cancer Institute, Quitting smoking fact sheet.</a></li>
+          <li id="src-16"><a href="https://www.cdc.gov/tobacco/about/index.html" rel="noopener" data-i18n="src.16">US CDC, About tobacco.</a></li>
+          <li id="src-17"><a href="https://www.who.int/news/item/02-07-2024-who-releases-first-ever-clinical-treatment-guideline-for-tobacco-cessation-in-adults" rel="noopener" data-i18n="src.17">WHO, 2 Jul 2024, first clinical treatment guideline for tobacco cessation.</a></li>
+          <li id="src-18"><a href="https://www.who.int/nepal/news/detail/31-05-2025-nepal-observes-world-no-tobacco-day-2025--highlighting-the-tobacco-industry-s-deceptive-tactics" rel="noopener" data-i18n="src.18">WHO Nepal, 31 May 2025, World No Tobacco Day 2025.</a></li>
+          <li id="src-19"><a href="https://ntcp.mohfw.gov.in/national_tobacco_quit_line_services" rel="noopener" data-i18n="src.19">India National Tobacco Control Programme, quit line services.</a></li>
+          <li id="src-20"><a href="https://www.cdc.gov/tobacco/hcp/patient-care/quitlines-and-other-resources.html" rel="noopener" data-i18n="src.20">US CDC, Quitlines and other resources.</a></li>
+          <li id="src-21"><a href="https://www.nepalihealth.com/2026/06/25/151675/" rel="noopener" data-i18n="src.21">Nepali Health, 25 Jun 2026, on the Supreme Court case over the 100% warning rule.</a></li>
+          <li id="src-22"><a href="https://commons.wikimedia.org/wiki/File:Surya,_luxury_kings,_International_Class,_cigarettes_made_in_Nepal.JPG" rel="noopener" data-i18n="src.22">Alf van Beem, photograph of an older Surya Luxury Kings pack, 2 Nov 2013, Wikimedia Commons, CC0 1.0 (the archive figure in chapter I).</a></li>
+        </ol>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- shared geometry: pack body (warning field at 90%), hatch, smoky filter for static silhouettes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="smoky" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="2.2"/>
+    </filter>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#2a231b"/><rect width="2" height="7" fill="#3a3025"/>
+    </pattern>
+    <g id="pack-body">
+      <ellipse cx="118" cy="318" rx="100" ry="7" fill="#000" opacity=".28"/>
+      <polygon points="180,67 214,49 214,292 180,310" fill="#1c1712"/>
+      <rect x="20" y="67" width="160" height="243" fill="url(#hatch)"/>
+      <rect x="32" y="80" width="136" height="150" fill="#3d3226" opacity=".9"/>
+      <rect x="32" y="242" width="136" height="7" fill="#544636"/>
+      <rect x="32" y="256" width="104" height="7" fill="#544636"/>
+      <rect x="32" y="270" width="120" height="7" fill="#544636"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="preview" id="preview" aria-hidden="true"></div>
+</body>
+</html>

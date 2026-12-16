@@ -1,0 +1,6 @@
+.firstmate/
+.lavish/
+site/_shots/
+node_modules/
+.DS_Store
+Thumbs.db

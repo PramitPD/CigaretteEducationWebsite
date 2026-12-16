@@ -1,0 +1,11 @@
+Third-party scripts bundled locally (no CDN dependency for JavaScript).
+
+gsap.min.js           GSAP 3.13.0, core            https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js
+ScrollTrigger.min.js  GSAP 3.13.0, ScrollTrigger   https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js
+  License: GreenSock "Standard 'no charge' license", https://gsap.com/standard-license
+  (free for all uses, including commercial, since GSAP 3.13). Copyright GreenSock.
+
+lenis.min.js          Lenis 1.3.18 (UMD)           https://cdn.jsdelivr.net/npm/lenis@1.3.18/dist/lenis.min.js
+  License: MIT, Copyright (c) 2024 darkroom.engineering. Full text: LICENSE-lenis.txt
+
+Downloaded 2026-12-14.
